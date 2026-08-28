@@ -1,0 +1,40 @@
+name: techasset
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: techasset-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-techasset}
+      POSTGRES_USER: ${POSTGRES_USER:-techasset}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-techasset_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - techasset_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-techasset} -d ${POSTGRES_DB:-techasset}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: techasset-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@techasset.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - techasset_pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  techasset_pgdata:
+  techasset_pgadmin_data:

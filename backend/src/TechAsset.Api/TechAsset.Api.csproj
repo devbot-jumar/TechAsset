@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11" />
+    <!-- Ver nota de versiones flotantes en docs/adr/0002-paquetes-backend.md.
+         Microsoft.AspNetCore.Authentication.JwtBearer vive en TechAsset.Infrastructure
+         (ahí se configura AddAuthentication/AddJwtBearer), no aquí. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.*">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TechAsset.Application\TechAsset.Application.csproj" />
+    <ProjectReference Include="..\TechAsset.Infrastructure\TechAsset.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TechAsset.Api/TechAsset.Api.csproj" />
+    <Project Path="src/TechAsset.Application/TechAsset.Application.csproj" />
+    <Project Path="src/TechAsset.Domain/TechAsset.Domain.csproj" />
+    <Project Path="src/TechAsset.Infrastructure/TechAsset.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TechAsset.Api.IntegrationTests/TechAsset.Api.IntegrationTests.csproj" />
+    <Project Path="tests/TechAsset.Application.Tests/TechAsset.Application.Tests.csproj" />
+    <Project Path="tests/TechAsset.Domain.Tests/TechAsset.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,40 @@
+## ---- .NET / Backend ----
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+*.dll
+*.pdb
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+## ---- Node / Frontend ----
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+coverage/
+
+## ---- Env / secrets ----
+.env
+.env.*
+!.env.example
+
+## ---- Docker ----
+docker/data/
+
+## ---- Editor / OS ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+## ---- Test / E2E ----
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
